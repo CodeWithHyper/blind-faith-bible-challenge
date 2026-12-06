@@ -6,6 +6,7 @@ import { matchNumbers, matchStage, playableMatches, roundLabel, tournamentStats 
 import { countAvailable } from '../lib/scriptures.js';
 import { showTagline, stageTitle } from '../components/common.jsx';
 import { Ornament, Reveal, Star, StarField, StringLights } from '../components/festive.jsx';
+import { Flourish } from '../components/ui.jsx';
 
 export default function Dashboard() {
   const { state, update } = useStore();
@@ -57,12 +58,14 @@ export default function Dashboard() {
             <Ornament color="green" size={38} drop={3} delay={2.4} duration={5.5} />
           </div>
           <div className="relative flex flex-1 flex-col px-6 pb-6 sm:px-10">
-            <div className="max-w-[64%] max-sm:max-w-none">
+            {/* w-fit so the flourish spans exactly the title's width, as on the other pages. */}
+            <div className="w-fit max-w-[64%] max-sm:max-w-full">
               <div className="font-script text-4xl leading-tight text-gold">Merry Christmas</div>
               <div className="font-display text-xl leading-tight font-semibold sm:text-2xl">
                 {settings.eventName}
                 {showTagline(settings.eventName) && <span className="ml-2 font-script text-2xl font-normal text-gold sm:text-3xl">Bible Challenge</span>}
               </div>
+              <Flourish className="mt-3" />
             </div>
             <div className="mt-5 flex flex-1 flex-col">
             {champion ? (
