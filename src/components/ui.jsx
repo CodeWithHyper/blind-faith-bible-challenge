@@ -195,8 +195,11 @@ export function PageHeader({ title, description, actions }) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="font-display text-4xl font-semibold tracking-tight">{title}</h1>
-        <Flourish className="mt-3" />
+        {/* w-fit so the flourish spans exactly the title's width. */}
+        <div className="w-fit max-w-full">
+          <h1 className="font-display text-4xl font-semibold tracking-tight">{title}</h1>
+          <Flourish className="mt-3" />
+        </div>
         {description && <p className="mt-3 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -235,9 +238,13 @@ export function pickJsonFile() {
   });
 }
 
-/** A short gold rule set under page titles, flush with the title text. */
+/** A thin gold rule with a diamond at its centre, as wide as the title above it. */
 export function Flourish({ className = '' }) {
   return (
-    <div className={`h-0.5 w-12 rounded-full bg-gold ${className}`} aria-hidden="true" />
+    <div className={`flex w-full items-center gap-2 ${className}`} aria-hidden="true">
+      <span className="h-px flex-1 bg-linear-to-r from-gold/0 to-gold" />
+      <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
+      <span className="h-px flex-1 bg-linear-to-r from-gold to-gold/0" />
+    </div>
   );
 }
