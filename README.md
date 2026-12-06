@@ -2,14 +2,18 @@
 
 A host console for running **Blind Faith**, a church Christmas party game. One partner is blindfolded and turns the pages of a Bible while the other talks them to the right verse. The app handles team registration, a single-elimination bracket, the match timer, the scripture bank and a projector screen.
 
-It runs entirely in the browser. There is no server, no account and no internet connection needed once it's running. Everything is saved in the browser's local storage.
+It runs entirely in the browser. There is no server and no account. Everything is saved in the browser's local storage.
+
+**Live site: https://blind-faith.netlify.app**
+
+The live site needs nothing installed. Open it in a browser, then follow [Running the event](#running-the-event). It needs an internet connection to load, so open the host and presentation windows before the event starts; windows that are already open keep working if the Wi-Fi drops. If the venue has no reliable internet, run it locally instead (below).
 
 ## Requirements
 
 - [Node.js](https://nodejs.org/) 20.19 or newer (22 LTS recommended)
 - A current version of Chrome, Edge, Firefox or Safari
 
-## Install and start
+## Run it locally
 
 ```bash
 npm install
@@ -25,9 +29,13 @@ npm run build
 npm run preview
 ```
 
-`npm run preview` serves the built app at http://localhost:4173. It's served from your own computer, so it keeps working with Wi-Fi off. The built `dist/` folder can also go on any static web host.
+`npm run preview` serves the built app at http://localhost:4173. It's served from your own computer, so it keeps working with Wi-Fi off.
 
 > Open the app through `http://localhost`, not by double-clicking `dist/index.html`. Browsers block the app's scripts on `file://` pages.
+
+## Deployment
+
+The live site is hosted on [Netlify](https://www.netlify.com/) and redeploys automatically on every push to `main`. The build settings (`npm run build`, publish `dist`, Node 22) are in [netlify.toml](netlify.toml). The built `dist/` folder works on any other static host too, since the app uses hash URLs and needs no server-side routing.
 
 ## Running the event
 
@@ -50,7 +58,7 @@ A result recorded by mistake can be corrected by clicking the match in the brack
 
 - Progress saves automatically after every action. Refreshing or closing the browser does not lose the tournament, even mid-countdown.
 - **Settings → Export tournament progress** downloads a full backup, and **Restore from backup** loads one back.
-- Data stays in the browser profile where it was created. To move to another computer, export a backup and restore it there.
+- Data stays in the browser profile and at the address where it was created. The live site, `localhost:5173` and `localhost:4173` each keep their own separate data. To move a tournament between them, or to another computer, export a backup and restore it there.
 
 ### Scripture JSON format
 
@@ -62,7 +70,7 @@ A result recorded by mistake can be corrected by clicking the match in the brack
     "book": "Micah",
     "chapter": 5,
     "verse": 2,
-    "text": "But thou, Bethlehem Ephratah, ...",
+    "text": "But you, Bethlehem Ephrathah, ...",
     "translation": "NIV",
     "difficulty": "intermediate",
     "stage": "elimination",
