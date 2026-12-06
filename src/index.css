@@ -524,3 +524,8 @@ body {
 svg.lucide {
   stroke-width: 1.75;
 }
+
+/* Netlify injects a "Powered by Netlify" badge on free sites; keep it off the projector and console. */
+#nl-badge-frame {
+  display: none !important;
+}
