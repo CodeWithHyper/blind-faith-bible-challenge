@@ -235,13 +235,9 @@ export function pickJsonFile() {
   });
 }
 
-/** A thin gold rule with a diamond, set under page titles. */
+/** A short gold rule set under page titles, flush with the title text. */
 export function Flourish({ className = '' }) {
   return (
-    <div className={`flex items-center gap-2 ${className}`} aria-hidden="true">
-      <span className="h-px w-12 bg-linear-to-r from-gold/0 to-gold" />
-      <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
-      <span className="h-px w-6 bg-linear-to-r from-gold to-gold/0" />
-    </div>
+    <div className={`h-0.5 w-12 rounded-full bg-gold ${className}`} aria-hidden="true" />
   );
 }
